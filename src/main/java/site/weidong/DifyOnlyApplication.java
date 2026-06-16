@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration;
 import org.springframework.context.annotation.ComponentScan;
 import site.weidong.config.DifyConfig;
 import site.weidong.controller.DifyKnowledgeController;
+import site.weidong.controller.DongDongController;
 import site.weidong.service.DifyKnowledgeService;
 
 /**
@@ -27,7 +28,8 @@ import site.weidong.service.DifyKnowledgeService;
 @ComponentScan(basePackageClasses = {
         DifyConfig.class,
         DifyKnowledgeService.class,
-        DifyKnowledgeController.class
+        DifyKnowledgeController.class,
+        DongDongController.class
 })
 public class DifyOnlyApplication {
 

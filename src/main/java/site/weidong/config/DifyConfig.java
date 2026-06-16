@@ -14,9 +14,14 @@ public class DifyConfig {
 
     @Bean("difyRestClient")
     public RestClient difyRestClient(DifyProperties difyProperties) {
+        String apiKey = difyProperties.getKey();
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "未配置 Dify API Key。请设置环境变量 DIFY_API_KEY，或在 src/main/resources/application-local.properties 中配置 dify.api.key=你的密钥");
+        }
         return RestClient.builder()
                 .baseUrl(trimTrailingSlash(difyProperties.getBaseUrl()))
-                .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + difyProperties.getKey())
+                .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey.trim())
                 .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
                 .build();
     }

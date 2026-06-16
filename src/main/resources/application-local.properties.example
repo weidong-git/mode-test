@@ -1,0 +1,3 @@
+# 复制本文件为 application-local.properties 并填入本地密钥（该文件已被 .gitignore 忽略，不会提交到 Git）
+
+dify.api.key=dataset-你的密钥
